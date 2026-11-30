@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["339HKH43DX.com.pr5mis2.PetCompanion"],
+        "components": [
+          { "/": "/room/*", "comment": "PetCompanion 친구 방 초대 링크" }
+        ]
+      }
+    ]
+  }
+}
