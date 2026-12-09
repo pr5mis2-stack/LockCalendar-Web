@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetCompanion 고객 지원 · Support</title>
+<style>
+  body { margin: 0; background: #fff7ec; color: #4a3222; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.7; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; color: #d9732a; }
+  p, li { font-size: 15px; }
+  a { color: #d9732a; }
+  .lang { display: flex; gap: 8px; margin: 16px 0 24px; }
+  .lang button { border: 1px solid #e8c9a8; background: #fff; color: #4a3222; border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  .lang button.on { background: #f28c38; color: #fff; border-color: #f28c38; }
+  .box { background: #fff; border: 1px solid #efd9c2; border-radius: 14px; padding: 14px 18px; margin: 12px 0; }
+  [data-lang] { display: none; }
+  [data-lang].show { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang">
+    <button id="b-ko" onclick="setLang('ko')">한국어</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <section data-lang="ko">
+    <h1>PetCompanion 고객 지원</h1>
+    <p>사용 중 궁금한 점이나 문제가 있으면 아래 메일로 보내 주세요. 보통 영업일 기준 2~3일 안에 답해 드려요.</p>
+    <div class="box"><strong>문의 메일</strong><br><a href="mailto:prr5mis2@gmail.com?subject=PetCompanion%20%EB%AC%B8%EC%9D%98">prr5mis2@gmail.com</a><br>메일에 아이폰 모델 · iOS 버전 · 앱 버전과 상황을 적어 주시면 더 빨리 도와 드릴 수 있어요.</div>
+
+    <h2>자주 묻는 질문</h2>
+    <p><strong>위젯은 어떻게 추가하나요?</strong><br>홈 화면의 빈 곳을 길게 누르고 › 편집 › 위젯 추가 › PetCompanion 을 고르세요. 앱 홈의 [처음 시작하기]에서도 안내해 드려요.</p>
+    <p><strong>산 항목이 다른 기기에서 안 보여요.</strong><br>앱의 상점에서 [구매 복원]을 눌러 주세요. 같은 Apple 계정으로 로그인되어 있어야 해요.</p>
+    <p><strong>친구 방 링크가 안 열려요.</strong><br>친구 방 공유는 iCloud 로그인이 필요해요. 설정 › Apple 계정 › iCloud 에서 로그인 상태를 확인해 주세요. 링크를 만든 사람이 [공유 끄기]를 눌렀다면 더 이상 열리지 않아요.</p>
+    <p><strong>앱을 지웠다 다시 깔면 설정과 받은 ♡ 는요?</strong><br>같은 Apple 계정(iCloud)이면 방 설정과 받은 ♡ 가 돌아와요. 설정 화면의 백업 파일로도 옮길 수 있어요.</p>
+    <p><strong>데이터를 지우고 싶어요.</strong><br>친구 방 기록은 앱 안에서 지울 수 있어요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 봐 주세요.</p>
+  </section>
+
+  <section data-lang="en">
+    <h1>PetCompanion Support</h1>
+    <p>If you have a question or run into a problem, please email us below. We usually reply within 2–3 business days.</p>
+    <div class="box"><strong>Contact</strong><br><a href="mailto:prr5mis2@gmail.com?subject=PetCompanion%20Support">prr5mis2@gmail.com</a><br>Please include your iPhone model, iOS version, the app version and what happened, so we can help faster.</div>
+
+    <h2>FAQ</h2>
+    <p><strong>How do I add the widget?</strong><br>Touch and hold an empty spot on your Home Screen › Edit › Add Widget › PetCompanion. The "Getting started" card on the app's Home screen walks you through it too.</p>
+    <p><strong>My purchases don't show on another device.</strong><br>Open the in-app store and tap [Restore Purchases]. Make sure you're signed in with the same Apple Account.</p>
+    <p><strong>A friend's room link won't open.</strong><br>Room sharing needs an iCloud sign-in. Check Settings › Apple Account › iCloud. The link stops working if its owner turned sharing off.</p>
+    <p><strong>What happens to my settings and hearts if I reinstall?</strong><br>With the same Apple Account (iCloud), your room settings and received hearts come back. You can also move them with the backup file in Settings.</p>
+    <p><strong>I want to delete my data.</strong><br>You can delete friend-room records in the app. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+  </section>
+</main>
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(function (e) { e.classList.toggle('show', e.dataset.lang === l); });
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+  }
+  setLang((navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+</script>
+</body>
+</html>
