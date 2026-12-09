@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetCompanion 개인정보처리방침 · Privacy Policy</title>
+<style>
+  body { margin: 0; background: #fff7ec; color: #4a3222; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.7; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; color: #d9732a; }
+  p, li { font-size: 15px; }
+  .date { color: #8a6a55; font-size: 14px; }
+  .lang { display: flex; gap: 8px; margin: 16px 0 24px; }
+  .lang button { border: 1px solid #e8c9a8; background: #fff; color: #4a3222; border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  .lang button.on { background: #f28c38; color: #fff; border-color: #f28c38; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #efd9c2; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #fff0de; }
+  [data-lang] { display: none; }
+  [data-lang].show { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang">
+    <button id="b-ko" onclick="setLang('ko')">한국어</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <section data-lang="ko">
+    <h1>PetCompanion 개인정보처리방침</h1>
+    <p class="date">시행일: 2026년 12월 9일</p>
+    <p>PetCompanion(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 기능에 꼭 필요한 정보만 다룹니다. 광고가 없고, 개인정보를 판매하거나 광고 목적으로 공유하지 않습니다.</p>
+
+    <h2>1. 앱이 다루는 정보와 목적</h2>
+    <table>
+      <tr><th>정보</th><th>목적</th><th>저장 위치 · 보관</th></tr>
+      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit과 Open-Meteo(미세먼지)에 보내 날씨만 받아 옵니다. 개발자 서버에 저장하지 않습니다.</td></tr>
+      <tr><td>캘린더 일정 (허용한 경우)</td><td>펫이 오늘 · 내일 일정을 알려 주기</td><td>기기 안에서만 읽고, 이용자의 애플워치로만 전달됩니다. 외부로 보내지 않습니다.</td></tr>
+      <tr><td>펫 설정 · 방 꾸미기 · 펫이 부르는 이름</td><td>앱 기능 제공, 기기 변경 시 복원</td><td>기기와 이용자 본인의 iCloud에 저장됩니다.</td></tr>
+      <tr><td>친구 방 공유 정보 (공유를 켠 경우만)</td><td>친구가 내 방에 놀러 오는 기능</td><td>방 그림, 펫 이름 · 모습, 이용자가 정한 이름을 Apple CloudKit 공개 데이터베이스에 올립니다. [내 방 공유 끄기]를 누르면 삭제됩니다.</td></tr>
+      <tr><td>친구 방 방문 기록</td><td>방문 횟수 · 하트(♡) 표시</td><td>방문자가 정한 이름, 방문 날짜, 하트 · 쓰다듬기 횟수가 CloudKit에 저장되며 방 주인에게 보입니다.</td></tr>
+      <tr><td>익명 사용 통계</td><td>앱 개선</td><td>TelemetryDeck을 통해 "위젯을 몇 번 눌렀는지" 같은 횟수만 익명으로 보냅니다. 이름 · 대사 · 일정 · 위치는 보내지 않습니다. 설정 › 내 펫들에서 끌 수 있습니다.</td></tr>
+      <tr><td>구매 정보</td><td>앱 안 구매</td><td>결제는 Apple이 처리하며, 개발자는 카드 · 결제 정보를 받지 않습니다.</td></tr>
+    </table>
+
+    <h2>2. 제3자 서비스</h2>
+    <ul>
+      <li>Apple (WeatherKit, CloudKit, iCloud, App Store 결제)</li>
+      <li>Open-Meteo (미세먼지 정보 — 반올림한 좌표만 전달)</li>
+      <li>TelemetryDeck (익명 사용 통계)</li>
+    </ul>
+
+    <h2>3. 이용자의 선택과 권리</h2>
+    <ul>
+      <li>위치 · 캘린더 권한은 iPhone 설정 › PetCompanion에서 언제든 끌 수 있습니다. 끄면 해당 기능만 동작하지 않습니다.</li>
+      <li>친구 방 공유는 언제든 끌 수 있고, 끄면 올린 방 정보가 삭제됩니다.</li>
+      <li>익명 사용 통계는 앱 설정에서 끌 수 있습니다.</li>
+      <li>앱을 삭제하면 기기에 저장된 정보가 삭제됩니다. iCloud에 저장된 정보는 iPhone 설정 › Apple 계정 › iCloud에서 지울 수 있습니다.</li>
+    </ul>
+
+    <h2>4. 아동의 개인정보</h2>
+    <p>앱은 아동을 대상으로 개인정보를 따로 수집하지 않습니다. 친구 방에 쓰는 이름은 실명 대신 별명을 쓰기를 권장합니다.</p>
+
+    <h2>5. 방침 변경</h2>
+    <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+
+    <h2>6. 문의</h2>
+    <p>개인정보 관련 문의: <a href="mailto:prr5mis2@gmail.com">prr5mis2@gmail.com</a></p>
+  </section>
+
+  <section data-lang="en">
+    <h1>PetCompanion Privacy Policy</h1>
+    <p class="date">Effective: December 9, 2026</p>
+    <p>PetCompanion ("the app") only handles the information its features need. There are no ads, and we never sell your information or share it for advertising.</p>
+
+    <h2>1. Information the app handles</h2>
+    <table>
+      <tr><th>Information</th><th>Purpose</th><th>Where it goes</th></tr>
+      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to Apple WeatherKit and Open-Meteo (air quality) to fetch weather. Nothing is stored on our servers.</td></tr>
+      <tr><td>Calendar events (if allowed)</td><td>Your pet mentions today's and tomorrow's plans</td><td>Read on your device and sent only to your own Apple Watch. Never uploaded.</td></tr>
+      <tr><td>Pet settings, room decoration, the name your pet calls you</td><td>App features, restoring on a new device</td><td>Stored on your device and in your own iCloud.</td></tr>
+      <tr><td>Friend room sharing (only if you turn it on)</td><td>Letting friends visit your room</td><td>Your room image, pet names and looks, and the name you choose are uploaded to Apple's CloudKit public database. Turning sharing off deletes them.</td></tr>
+      <tr><td>Room visits</td><td>Visit counts and hearts (♡)</td><td>The visitor's chosen name, visit date and heart/pet counts are stored in CloudKit and shown to the room owner.</td></tr>
+      <tr><td>Anonymous usage statistics</td><td>Improving the app</td><td>Only anonymous counts (e.g. how many times a widget was tapped) are sent via TelemetryDeck. No names, dialogue, events or location. You can turn this off in My Pets settings.</td></tr>
+      <tr><td>Purchases</td><td>In-app purchases</td><td>Payments are handled by Apple. We never receive your card or payment details.</td></tr>
+    </table>
+
+    <h2>2. Third-party services</h2>
+    <ul>
+      <li>Apple (WeatherKit, CloudKit, iCloud, App Store payments)</li>
+      <li>Open-Meteo (air quality — rounded coordinates only)</li>
+      <li>TelemetryDeck (anonymous usage statistics)</li>
+    </ul>
+
+    <h2>3. Your choices</h2>
+    <ul>
+      <li>You can turn off location and calendar access anytime in iPhone Settings › PetCompanion. Only the related features stop working.</li>
+      <li>You can stop sharing your room anytime; the uploaded room is deleted.</li>
+      <li>You can turn off anonymous statistics in the app.</li>
+      <li>Deleting the app removes data stored on the device. Data in iCloud can be removed in iPhone Settings › Apple Account › iCloud.</li>
+    </ul>
+
+    <h2>4. Children</h2>
+    <p>The app does not knowingly collect personal information from children. We recommend using a nickname rather than a real name in friend rooms.</p>
+
+    <h2>5. Changes</h2>
+    <p>If this policy changes, we will post the update here with a new effective date.</p>
+
+    <h2>6. Contact</h2>
+    <p>Privacy questions: <a href="mailto:prr5mis2@gmail.com">prr5mis2@gmail.com</a></p>
+  </section>
+</main>
+<script>
+  function setLang(l) {
+    document.querySelectorAll('[data-lang]').forEach(function (s) { s.classList.toggle('show', s.dataset.lang === l); });
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    document.documentElement.lang = l;
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  setLang(q === 'en' || q === 'ko' ? q : ((navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'));
+</script>
+</body>
+</html>
