@@ -30,7 +30,7 @@
 
   <section data-lang="ko">
     <h1>PetCompanion 개인정보처리방침</h1>
-    <p class="date">시행일: 2026년 12월 9일</p>
+    <p class="date">시행일: 2026년 12월 9일 (개정)</p>
     <p>PetCompanion(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 기능에 꼭 필요한 정보만 다룹니다. 광고가 없고, 개인정보를 판매하거나 광고 목적으로 공유하지 않습니다.</p>
 
     <h2>1. 앱이 다루는 정보와 목적</h2>
@@ -39,9 +39,9 @@
       <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit과 Open-Meteo(미세먼지)에 보내 날씨만 받아 옵니다. 개발자 서버에 저장하지 않습니다.</td></tr>
       <tr><td>캘린더 일정 (허용한 경우)</td><td>펫이 오늘 · 내일 일정을 알려 주기</td><td>기기 안에서만 읽고, 이용자의 애플워치로만 전달됩니다. 외부로 보내지 않습니다.</td></tr>
       <tr><td>펫 설정 · 방 꾸미기 · 펫이 부르는 이름</td><td>앱 기능 제공, 기기 변경 시 복원</td><td>기기와 이용자 본인의 iCloud에 저장됩니다.</td></tr>
-      <tr><td>친구 방 공유 정보 (공유를 켠 경우만)</td><td>친구가 내 방에 놀러 오는 기능</td><td>방 그림, 펫 이름 · 모습, 이용자가 정한 이름을 Apple CloudKit 공개 데이터베이스에 올립니다. [내 방 공유 끄기]를 누르면 삭제됩니다.</td></tr>
-      <tr><td>친구 방 방문 기록</td><td>방문 횟수 · 하트(♡) 표시</td><td>방문자가 정한 이름, 방문 날짜, 하트 · 쓰다듬기 횟수가 CloudKit에 저장되며 방 주인에게 보입니다.</td></tr>
-      <tr><td>익명 사용 통계</td><td>앱 개선</td><td>TelemetryDeck을 통해 "위젯을 몇 번 눌렀는지" 같은 횟수만 익명으로 보냅니다. 이름 · 대사 · 일정 · 위치는 보내지 않습니다. 설정 › 내 펫들에서 끌 수 있습니다.</td></tr>
+      <tr><td>친구 방 공유 정보 (공유를 켠 경우만)</td><td>친구가 내 방에 놀러 오는 기능</td><td>방 그림, 펫 이름 · 모습, 이용자가 정한 이름을 Apple CloudKit 공개 데이터베이스에 올립니다. 초대 링크를 가진 사람만 볼 수 있습니다. [공유 끄기]를 누르면 올린 방이 삭제되고 링크로 더 이상 들어올 수 없습니다.</td></tr>
+      <tr><td>친구 방 방문 기록</td><td>방문 횟수 · 하트(♡) 표시</td><td>방문자가 정한 이름, 방문 날짜, 하트 · 쓰다듬기 횟수, 방문자를 구별하는 무작위 값(기기 · Apple 계정과 무관)이 CloudKit 공개 데이터베이스에 저장되며 방 주인에게 보입니다. 이 기록은 방문자가 만든 것이라 방 주인이 공유를 꺼도 지워지지 않습니다. 방문자는 앱의 [친구 방에 남긴 내 기록 지우기]로 언제든 직접 지울 수 있고, 지우지 못한 기록은 아래 문의처로 요청하면 삭제해 드립니다.</td></tr>
+      <tr><td>익명 사용 통계</td><td>앱 개선</td><td>TelemetryDeck을 통해 이름 없이(무작위 기기 값만) 보냅니다. 보내는 내용: 기능별 사용 횟수(위젯 · 앱 화면 · 친구 방 · 산책 · 상점 등), 펫 수와 고른 종류 · 품종 · 무늬 · 성격, 이름 · 말버릇을 바꿨는지 여부(내용은 보내지 않음), 사용 기간 · 받은 하트 · 방문한 방 수의 범위, 방 소품 수, 사용 중인 위젯 크기, 애플워치 앱 · 컴플리케이션 사용 여부, 캘린더 권한 허용 · 집중 모드 연동 여부, 앱 버전 · 언어 · 기기 종류. 펫 이름 · 내 이름 · 대사 · 일정 내용 · 위치 좌표는 보내지 않습니다. 설정 › 내 펫들의 [익명 사용 통계 보내기]를 끄면 보내지 않습니다.</td></tr>
       <tr><td>구매 정보</td><td>앱 안 구매</td><td>결제는 Apple이 처리하며, 개발자는 카드 · 결제 정보를 받지 않습니다.</td></tr>
     </table>
 
@@ -56,6 +56,8 @@
     <ul>
       <li>위치 · 캘린더 권한은 iPhone 설정 › PetCompanion에서 언제든 끌 수 있습니다. 끄면 해당 기능만 동작하지 않습니다.</li>
       <li>친구 방 공유는 언제든 끌 수 있고, 끄면 올린 방 정보가 삭제됩니다.</li>
+      <li>친구 방에 남긴 내 방문 기록은 앱의 [친구 방에 남긴 내 기록 지우기]로 지울 수 있습니다.</li>
+      <li>설정 백업 파일에는 펫 설정, 내 이름, 친구 방 링크 정보가 암호화 없이 들어 있으니 다른 사람에게 보내지 마세요.</li>
       <li>익명 사용 통계는 앱 설정에서 끌 수 있습니다.</li>
       <li>앱을 삭제하면 기기에 저장된 정보가 삭제됩니다. iCloud에 저장된 정보는 iPhone 설정 › Apple 계정 › iCloud에서 지울 수 있습니다.</li>
     </ul>
@@ -81,9 +83,9 @@
       <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to Apple WeatherKit and Open-Meteo (air quality) to fetch weather. Nothing is stored on our servers.</td></tr>
       <tr><td>Calendar events (if allowed)</td><td>Your pet mentions today's and tomorrow's plans</td><td>Read on your device and sent only to your own Apple Watch. Never uploaded.</td></tr>
       <tr><td>Pet settings, room decoration, the name your pet calls you</td><td>App features, restoring on a new device</td><td>Stored on your device and in your own iCloud.</td></tr>
-      <tr><td>Friend room sharing (only if you turn it on)</td><td>Letting friends visit your room</td><td>Your room image, pet names and looks, and the name you choose are uploaded to Apple's CloudKit public database. Turning sharing off deletes them.</td></tr>
-      <tr><td>Room visits</td><td>Visit counts and hearts (♡)</td><td>The visitor's chosen name, visit date and heart/pet counts are stored in CloudKit and shown to the room owner.</td></tr>
-      <tr><td>Anonymous usage statistics</td><td>Improving the app</td><td>Only anonymous counts (e.g. how many times a widget was tapped) are sent via TelemetryDeck. No names, dialogue, events or location. You can turn this off in My Pets settings.</td></tr>
+      <tr><td>Friend room sharing (only if you turn it on)</td><td>Letting friends visit your room</td><td>Your room image, pet names and looks, and the name you choose are uploaded to Apple's CloudKit public database and can be seen by anyone with your invite link. Turning sharing off deletes the uploaded room and the link stops working.</td></tr>
+      <tr><td>Room visits</td><td>Visit counts and hearts (♡)</td><td>The visitor's chosen name, visit date, heart/pet counts and a random visitor ID (not tied to the device or Apple Account) are stored in the CloudKit public database and shown to the room owner. Because visitors create these records, they are not removed when the owner stops sharing. Visitors can delete them anytime with "Delete my records in friends' rooms" in the app, or ask us at the contact below.</td></tr>
+      <tr><td>Anonymous usage statistics</td><td>Improving the app</td><td>Sent via TelemetryDeck without your name (only a random device value): how often each feature is used (widgets, app screens, friend rooms, walks, shop), number of pets and their chosen species, breed, coat and personality, whether names or catchphrases were changed (not the text), ranges for days of use, hearts received and rooms visited, number of room props, widget sizes in use, whether the Apple Watch app or complications are used, whether calendar access is allowed and Focus is linked, and app version, language and device type. Pet names, your name, dialogue, event details and location coordinates are never sent. Turn off "Send anonymous usage statistics" in My Pets to stop.</td></tr>
       <tr><td>Purchases</td><td>In-app purchases</td><td>Payments are handled by Apple. We never receive your card or payment details.</td></tr>
     </table>
 
@@ -98,6 +100,8 @@
     <ul>
       <li>You can turn off location and calendar access anytime in iPhone Settings › PetCompanion. Only the related features stop working.</li>
       <li>You can stop sharing your room anytime; the uploaded room is deleted.</li>
+      <li>You can delete the visit records you left in friends' rooms from the app.</li>
+      <li>Settings backup files contain your pet settings, your name and friend-room link info without encryption. Please don't send them to others.</li>
       <li>You can turn off anonymous statistics in the app.</li>
       <li>Deleting the app removes data stored on the device. Data in iCloud can be removed in iPhone Settings › Apple Account › iCloud.</li>
     </ul>
