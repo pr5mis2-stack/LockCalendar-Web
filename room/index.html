@@ -34,11 +34,11 @@
   <main class="card">
     <div class="paw">🐾</div>
     <h1 id="title">친구 방에 초대받았어요!</h1>
-    <p>펫이 기다리고 있어요.<br>놀러 가서 쓰다듬어 주고 ♡ 를 보내 주세요.</p>
+    <p id="body">펫이 기다리고 있어요.<br>놀러 가서 쓰다듬어 주고 ♡ 를 보내 주세요.</p>
     <div class="code" id="code"></div>
     <a class="btn primary" id="open" href="#">앱에서 놀러 가기</a>
     <a class="btn secondary" id="install" href="#">PetCompanion 받기</a>
-    <div class="small">앱이 있는데 이 화면이 보이면 [앱에서 놀러 가기]를 눌러 주세요.</div>
+    <div class="small" id="hint">앱이 있는데 이 화면이 보이면 [앱에서 놀러 가기]를 눌러 주세요.</div>
   </main>
 <script>
   // 카톡 안 브라우저에서는 앱이 바로 열리지 않는다 → 카톡에게 바깥(iOS)에서 열어 달라고 한다.
@@ -60,12 +60,43 @@
   var owner = params.get("n") || "";
   owner = owner.replace(/[<>&"]/g, "").slice(0, 8);
 
-  if (owner) {
-    var title = owner + "님의 방에 초대받았어요!";
-    document.getElementById("title").textContent = title;
-    document.title = title + " · PetCompanion";
+  // 브라우저 언어에 맞춰 문구를 바꾼다. (앱과 같은 12개 언어, 없으면 영어 · 한국어는 그대로)
+  var T = {
+    ko: ["친구 방에 초대받았어요!", "{n}님의 방에 초대받았어요!", "펫이 기다리고 있어요.<br>놀러 가서 쓰다듬어 주고 ♡ 를 보내 주세요.", "방 코드", "앱에서 놀러 가기", "PetCompanion 받기", "앱이 있는데 이 화면이 보이면 [앱에서 놀러 가기]를 눌러 주세요."],
+    en: ["You're invited to a friend's room!", "You're invited to {n}'s room!", "A pet is waiting for you.<br>Drop by, give it a pat and send a ♡.", "Room code", "Visit in the app", "Get PetCompanion", "If you have the app and still see this page, tap [Visit in the app]."],
+    ja: ["友だちの部屋に招待されました！", "{n}さんの部屋に招待されました！", "ペットが待っています。<br>遊びに行ってなでて、♡を送ってね。", "部屋コード", "アプリで遊びに行く", "PetCompanionを入手", "アプリがあるのにこの画面が出たら［アプリで遊びに行く］を押してください。"],
+    "zh-Hans": ["你被邀请到朋友的房间啦！", "你被邀请到 {n} 的房间啦！", "宠物在等你哦。<br>去玩一下，摸摸它，送个 ♡ 吧。", "房间代码", "在 App 中拜访", "获取 PetCompanion", "已安装 App 却看到此页面时，请点[在 App 中拜访]。"],
+    "zh-Hant": ["你被邀請到朋友的房間啦！", "你被邀請到 {n} 的房間啦！", "寵物在等你喔。<br>去玩一下，摸摸牠，送個 ♡ 吧。", "房間代碼", "在 App 中拜訪", "取得 PetCompanion", "已安裝 App 卻看到此頁面時，請點［在 App 中拜訪］。"],
+    de: ["Du bist in ein Freundeszimmer eingeladen!", "Du bist in {n}s Zimmer eingeladen!", "Ein Haustier wartet auf dich.<br>Schau vorbei, streichle es und schick ein ♡.", "Zimmercode", "In der App besuchen", "PetCompanion laden", "Wenn du die App hast und trotzdem diese Seite siehst, tippe auf [In der App besuchen]."],
+    es: ["¡Te invitaron a la habitación de un amigo!", "¡Te invitaron a la habitación de {n}!", "Una mascota te espera.<br>Pasa a acariciarla y envíale un ♡.", "Código de habitación", "Visitar en la app", "Descargar PetCompanion", "Si tienes la app y ves esta página, toca [Visitar en la app]."],
+    fr: ["Tu es invité dans la chambre d'un ami !", "Tu es invité dans la chambre de {n} !", "Un animal t'attend.<br>Passe le caresser et envoie un ♡.", "Code de la chambre", "Visiter dans l'app", "Obtenir PetCompanion", "Si tu as l'app et vois cette page, touche [Visiter dans l'app]."],
+    id: ["Kamu diundang ke kamar teman!", "Kamu diundang ke kamar {n}!", "Ada hewan yang menunggumu.<br>Mampir, elus dia, dan kirim ♡.", "Kode kamar", "Kunjungi di aplikasi", "Dapatkan PetCompanion", "Jika sudah punya aplikasinya tapi melihat halaman ini, ketuk [Kunjungi di aplikasi]."],
+    "pt-BR": ["Você foi convidado para o quarto de um amigo!", "Você foi convidado para o quarto de {n}!", "Um pet está esperando por você.<br>Passe lá, faça carinho e mande um ♡.", "Código do quarto", "Visitar no app", "Baixar PetCompanion", "Se você tem o app e está vendo esta página, toque em [Visitar no app]."],
+    th: ["คุณได้รับเชิญไปห้องของเพื่อน!", "คุณได้รับเชิญไปห้องของ {n}!", "สัตว์เลี้ยงรอคุณอยู่<br>แวะไปลูบหัวและส่ง ♡ ให้หน่อยนะ", "รหัสห้อง", "ไปเที่ยวในแอป", "ดาวน์โหลด PetCompanion", "ถ้ามีแอปแล้วแต่ยังเห็นหน้านี้ ให้แตะ [ไปเที่ยวในแอป]"],
+    vi: ["Bạn được mời đến phòng của bạn bè!", "Bạn được mời đến phòng của {n}!", "Một bé thú cưng đang chờ bạn.<br>Ghé chơi, vuốt ve và gửi ♡ nhé.", "Mã phòng", "Ghé chơi trong ứng dụng", "Tải PetCompanion", "Nếu đã có ứng dụng mà vẫn thấy trang này, hãy chạm [Ghé chơi trong ứng dụng]."]
+  };
+  function pickLang() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var l = (list[i] || "").toLowerCase();
+      if (l.indexOf("zh") === 0) return (/hant|tw|hk|mo/.test(l)) ? "zh-Hant" : "zh-Hans";
+      if (l.indexOf("pt") === 0) return "pt-BR";
+      var base = l.split("-")[0];
+      if (T[base]) return base;
+    }
+    return "en";
   }
-  document.getElementById("code").textContent = code ? "방 코드 " + code : "";
+  var lang = pickLang();
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  var title = owner ? t[1].replace("{n}", owner) : t[0];
+  document.getElementById("title").textContent = title;
+  document.title = title + " · PetCompanion";
+  document.getElementById("body").innerHTML = t[2];   // 고정 문구만 넣는다 (이름은 textContent 로만)
+  document.getElementById("open").textContent = t[4];
+  document.getElementById("install").textContent = t[5];
+  document.getElementById("hint").textContent = t[6];
+  document.getElementById("code").textContent = code ? t[3] + " " + code : "";
   document.getElementById("open").href = code ? "petcompanion://room/" + code : "petcompanion://";
   document.getElementById("install").href = INSTALL_URL;
 </script>
