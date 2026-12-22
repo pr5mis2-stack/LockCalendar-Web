@@ -47,6 +47,11 @@
 <script>
   // 카톡 안 브라우저에서는 앱이 바로 열리지 않는다 → 카톡에게 바깥(iOS)에서 열어 달라고 한다.
   // 앱이 깔려 있으면 바로 앱이 열리고, 없으면 Safari 에서 이 페이지가 다시 열린다.
+  // 예전 링크(/room/코드)는 12개 언어 안내가 있는 새 주소로 넘긴다.
+  (function () {
+    var m = location.pathname.match(/^\/room\/([A-Za-z0-9]{8})\/?$/);
+    if (m) location.replace("/room/?c=" + m[1].toUpperCase());
+  })();
   (function () {
     var ua = navigator.userAgent || "";
     if (/KAKAOTALK/i.test(ua) && location.pathname.indexOf("/room/") === 0) {
@@ -58,7 +63,7 @@
 
   // 코드: ?c=코드 (지금 링크) 또는 /room/코드 (예전 링크, 404.html 로 들어온다)
   if (location.pathname.indexOf("/room/") !== 0) {
-    document.querySelector("main").innerHTML = "<div class='paw'>🐾</div><h1>페이지를 찾을 수 없어요</h1><p>주소를 다시 확인해 주세요.</p>";
+    document.querySelector("main").innerHTML = "<div class='paw'>🐾</div><h1>페이지를 찾을 수 없어요</h1><p>주소를 다시 확인해 주세요.<br>Page not found. Please check the address.</p>";
   }
   var params = new URLSearchParams(location.search);
   var parts = location.pathname.split("/").filter(Boolean);
