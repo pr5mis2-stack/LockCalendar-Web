@@ -36,7 +36,7 @@
     <h2>1. 앱이 다루는 정보와 목적</h2>
     <table>
       <tr><th>정보</th><th>목적</th><th>저장 위치 · 보관</th></tr>
-      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit과 Open-Meteo(미세먼지)에 보내 날씨만 받아 옵니다. 화면에 동네 이름을 보여 주려고 Apple의 주소 찾기 서비스에도 현재 좌표를 보냅니다. 개발자 서버에 저장하지 않습니다.</td></tr>
+      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit에 보내 날씨를 받고, 미세먼지는 개발자의 중계 서버(Cloudflare)를 거쳐 OpenWeather에 보내 받아 옵니다. 화면에 동네 이름을 보여 주려고 Apple의 주소 찾기 서비스에도 현재 좌표를 보냅니다. 중계 서버에는 좌표별 미세먼지 결과만 최대 3시간 임시 보관하며, 이용자를 알아볼 수 있는 값은 함께 저장하지 않습니다.</td></tr>
       <tr><td>캘린더 일정 (허용한 경우)</td><td>펫이 오늘 · 내일 일정을 알려 주기</td><td>기기 안에서만 읽고, 이용자의 애플워치로만 전달됩니다. 외부로 보내지 않습니다.</td></tr>
       <tr><td>펫 설정 · 방 꾸미기 · 펫이 부르는 이름</td><td>앱 기능 제공, 기기 변경 시 복원</td><td>기기와 이용자 본인의 iCloud(키-값 저장소)에 저장됩니다. iCloud 자동 백업에는 기기 변경 후 친구 방을 이어 쓰도록 내 친구 방 코드 · 방문자 가명 값 · 다녀간 친구 방 목록도 함께 저장되며, 본인 계정에서만 읽을 수 있습니다. 파일로 내보내는 백업에는 이 값들을 넣지 않습니다.</td></tr>
       <tr><td>친구 방 공유 정보 (공유를 켠 경우만)</td><td>친구가 내 방에 놀러 오는 기능</td><td>방 그림, 펫 이름 · 모습, 이용자가 정한 이름, 지금 켜 둔 집중 모드 종류(수면 · 업무 등, 켠 시각은 시간대 단위로만)를 Apple CloudKit 공개 데이터베이스에 올립니다. 초대 링크나 방 코드를 아는 사람이 볼 수 있고, 하트 랭킹에 올라가거나 내가 친구 방에 놀러 가면 다른 앱 사용자도 그 목록에서 내 방에 들어올 수 있습니다. 공개 데이터베이스이므로 비밀로 해야 할 내용은 이름에 적지 마세요. [공유 끄기]를 누르면 올린 방이 삭제되고 링크로 더 이상 들어올 수 없습니다.</td></tr>
@@ -49,7 +49,8 @@
     <h2>2. 제3자 서비스</h2>
     <ul>
       <li>Apple (WeatherKit, CloudKit, iCloud, App Store 결제)</li>
-      <li>Open-Meteo (미세먼지 정보 — 반올림한 좌표만 전달)</li>
+      <li>OpenWeather (미세먼지 정보 — 반올림한 좌표만 전달)</li>
+      <li>Cloudflare (미세먼지 요청 · 친구 방 링크의 중계 서버)</li>
       <li>TelemetryDeck (익명 사용 통계)</li>
     </ul>
 
@@ -82,7 +83,7 @@
     <h2>1. Information the app handles</h2>
     <table>
       <tr><th>Information</th><th>Purpose</th><th>Where it goes</th></tr>
-      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to Apple WeatherKit and Open-Meteo (air quality) to fetch weather. To show the name of your neighborhood, your current coordinates are also sent to Apple's geocoding service. Nothing is stored on our servers.</td></tr>
+      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to Apple WeatherKit to fetch weather, and, through our relay server (Cloudflare), to OpenWeather to fetch air quality. To show the name of your neighborhood, your current coordinates are also sent to Apple's geocoding service. The relay server only keeps the air quality result for each rounded coordinate for up to 3 hours, with nothing that identifies you.</td></tr>
       <tr><td>Calendar events (if allowed)</td><td>Your pet mentions today's and tomorrow's plans</td><td>Read on your device and sent only to your own Apple Watch. Never uploaded.</td></tr>
       <tr><td>Pet settings, room decoration, the name your pet calls you</td><td>App features, restoring on a new device</td><td>Stored on your device and in your own iCloud (key-value storage). To keep friend rooms working after changing devices, the automatic iCloud backup also includes your friend-room code, your pseudonymous visitor value and the list of rooms you've visited; only your own account can read it. These are not included in exported backup files.</td></tr>
       <tr><td>Friend room sharing (only if you turn it on)</td><td>Letting friends visit your room</td><td>Your room image, pet names and looks, the name you choose, and which Focus is on (such as Sleep or Work, with the start time only as a broad part of the day) are uploaded to Apple's CloudKit public database. Anyone with your invite link or room code can see them, and other app users can also enter your room from the heart ranking or from the visitor lists of rooms you visit. Because the database is public, please don't put private details in names. Turning sharing off deletes the uploaded room and the link stops working.</td></tr>
@@ -95,7 +96,8 @@
     <h2>2. Third-party services</h2>
     <ul>
       <li>Apple (WeatherKit, CloudKit, iCloud, App Store payments)</li>
-      <li>Open-Meteo (air quality — rounded coordinates only)</li>
+      <li>OpenWeather (air quality — rounded coordinates only)</li>
+      <li>Cloudflare (relay server for air quality requests and friend room links)</li>
       <li>TelemetryDeck (anonymous usage statistics)</li>
     </ul>
 
