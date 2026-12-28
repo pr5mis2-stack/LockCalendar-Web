@@ -58,6 +58,11 @@
   // 앱스토어 주소가 나오면 여기만 바꾸면 된다. (출시 전에는 TestFlight 공개 링크)
   var INSTALL_URL = "https://apps.apple.com/app/id6836687003";
 
+  // 안드로이드: 구글 플레이에 올라가면 여기에 주소를 넣는다. 비어 있으면 [받기] 버튼 대신 '준비 중' 안내가 나온다.
+  //   "https://play.google.com/store/apps/details?id=com.pr5mis2.petcompanion"
+  var PLAY_URL = "";
+  var isAndroid = /Android/i.test(navigator.userAgent || "");
+
   // 코드: ?c=코드 (지금 링크) 또는 /room/코드 (예전 링크, 404.html 로 들어온다)
   var params = new URLSearchParams(location.search);
   var parts = location.pathname.split("/").filter(Boolean);
@@ -81,6 +86,22 @@
     "pt-BR": ["Você foi convidado para o quarto de um amigo!", "Você foi convidado para o quarto de {n}!", "Um pet está esperando por você.<br>Passe lá, faça carinho e mande um ♡.", "Código do quarto", "Visitar no app", "Baixar PetCompanion", "Se você tem o app e está vendo esta página, toque em [Visitar no app].", "Depois de instalar, abra o app e você vai direto para este quarto."],
     th: ["คุณได้รับเชิญไปห้องของเพื่อน!", "คุณได้รับเชิญไปห้องของ {n}!", "สัตว์เลี้ยงรอคุณอยู่<br>แวะไปลูบหัวและส่ง ♡ ให้หน่อยนะ", "รหัสห้อง", "ไปเที่ยวในแอป", "ดาวน์โหลด PetCompanion", "ถ้ามีแอปแล้วแต่ยังเห็นหน้านี้ ให้แตะ [ไปเที่ยวในแอป]", "ติดตั้งแล้วเปิดแอปครั้งแรก จะพาไปที่ห้องนี้ทันที"],
     vi: ["Bạn được mời đến phòng của bạn bè!", "Bạn được mời đến phòng của {n}!", "Một bé thú cưng đang chờ bạn.<br>Ghé chơi, vuốt ve và gửi ♡ nhé.", "Mã phòng", "Ghé chơi trong ứng dụng", "Tải PetCompanion", "Nếu đã có ứng dụng mà vẫn thấy trang này, hãy chạm [Ghé chơi trong ứng dụng].", "Sau khi cài, mở ứng dụng là bạn vào thẳng phòng này."]
+  };
+  // 안드로이드에서만 쓰는 글: [준비 중 안내, 설치한 뒤 안내]. 안의 버튼 이름은 앱 화면과 같게.
+  var A = {
+    tr: ["Android uygulaması yayına hazırlanıyor.", "Yükledikten sonra uygulamanın arkadaş ekranında [Yapıştır] düğmesine dokunursan bu odaya gelirsin."],
+    ko: ["안드로이드 앱은 출시를 준비하고 있어요.", "설치한 뒤 앱의 친구 화면에서 [붙여넣기]를 누르면 이 방에 올 수 있어요."],
+    en: ["The Android app is getting ready for release.", "After installing, tap [Paste] on the app's friends screen to visit this room."],
+    ja: ["Android版アプリは公開準備中です。", "インストール後、アプリの友だち画面で［ペースト］を押すと、この部屋に来られます。"],
+    "zh-Hans": ["安卓版 App 正在准备上架。", "安装后，在 App 的好友页面点[粘贴]，就能来到这个房间。"],
+    "zh-Hant": ["Android 版 App 正在準備上架。", "安裝後，在 App 的好友頁面點［貼上］，就能來到這個房間。"],
+    de: ["Die Android-App wird gerade für die Veröffentlichung vorbereitet.", "Tippe nach der Installation im Freunde-Bereich der App auf [Einfügen], um dieses Zimmer zu besuchen."],
+    es: ["La app para Android se está preparando para su lanzamiento.", "Tras instalar, toca [Pegar] en la pantalla de amigos de la app para visitar esta habitación."],
+    fr: ["L'application Android est en cours de préparation.", "Après l'installation, touche [Coller] dans l'écran des amis pour visiter cette chambre."],
+    id: ["Aplikasi Android sedang disiapkan untuk dirilis.", "Setelah memasang, ketuk [Tempel] di layar teman pada aplikasi untuk mengunjungi kamar ini."],
+    "pt-BR": ["O app para Android está sendo preparado para o lançamento.", "Depois de instalar, toque em [Colar] na tela de amigos do app para visitar este quarto."],
+    th: ["แอป Android กำลังเตรียมเปิดให้ใช้งาน", "ติดตั้งแล้ว แตะ [วาง] ในหน้าเพื่อนของแอปเพื่อมาห้องนี้ได้เลย"],
+    vi: ["Ứng dụng Android đang được chuẩn bị phát hành.", "Sau khi cài, chạm [Dán] ở màn hình bạn bè trong ứng dụng để đến phòng này."]
   };
   function pickLang() {
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
@@ -107,6 +128,18 @@
   document.getElementById("open").href = code ? "petcompanion://room/" + code : "petcompanion://";
   document.getElementById("install").href = INSTALL_URL;
   document.getElementById("after").textContent = code ? t[7] : "";
+  if (isAndroid) {
+    var a = A[lang];
+    var install = document.getElementById("install");
+    if (PLAY_URL) {
+      INSTALL_URL = PLAY_URL;
+      install.href = PLAY_URL;
+      document.getElementById("after").textContent = code ? a[1] : "";
+    } else {
+      install.style.display = "none";
+      document.getElementById("after").textContent = a[0];
+    }
+  }
 
   // [PetCompanion 받기]를 누르면 이 초대 링크를 복사해 두고 앱스토어로 보낸다.
   // 앱을 처음 열 때 클립보드에 이 링크가 있으면 홈이 아니라 초대해 준 친구의 방으로 바로 들어간다.
