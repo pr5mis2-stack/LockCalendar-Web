@@ -73,7 +73,7 @@
   owner = owner.replace(/[<>&"]/g, "").slice(0, 8);
 
   if (owner) {
-    var title = owner + "님의 방에 초대받았어요!";
+    var title = owner.replace(/(.)님$/, "$1") + "님의 방에 초대받았어요!";
     document.getElementById("title").textContent = title;
     document.title = title + " · PetCompanion";
   }

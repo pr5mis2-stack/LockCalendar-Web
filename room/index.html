@@ -117,7 +117,7 @@
   var lang = pickLang();
   var t = T[lang];
   document.documentElement.lang = lang;
-  var title = owner ? t[1].replace("{n}", owner) : t[0];
+  var title = owner ? t[1].replace("{n}", lang === "ko" ? owner.replace(/(.)님$/, "$1") : owner) : t[0];
   document.getElementById("title").textContent = title;
   document.title = title + " · PetCompanion";
   document.getElementById("body").innerHTML = t[2];   // 고정 문구만 넣는다 (이름은 textContent 로만)
