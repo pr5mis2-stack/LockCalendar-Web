@@ -30,29 +30,21 @@
 
   <section data-lang="ko">
     <h1>PetCompanion 개인정보처리방침</h1>
-<<<<<<< HEAD
     <p class="date">시행일: 2026년 12월 31일 (개정)</p>
-=======
-    <p class="date">시행일: 2026년 12월 30일 (개정)</p>
->>>>>>> b3ae7db7c60ec2b30ed379ca6b4a1f32f8f2f757
     <p>PetCompanion(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 기능에 꼭 필요한 정보만 다룹니다. 광고가 없고, 개인정보를 판매하거나 광고 목적으로 공유하지 않습니다.</p>
     <p>1~3항은 iPhone · Apple Watch 앱 기준입니다. <strong>안드로이드 앱</strong>을 쓰시면 <a href="#android-ko">7. 안드로이드 앱</a>을 보세요.</p>
 
     <h2>1. 앱이 다루는 정보와 목적</h2>
     <table>
       <tr><th>정보</th><th>목적</th><th>저장 위치 · 보관</th></tr>
-      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit에 보내 날씨를 받고, 미세먼지는 개발자의 중계 서버(Cloudflare)를 거쳐 OpenWeather에 보내 받아 옵니다. Apple에서 날씨를 받지 못할 때는 같은 중계 서버를 거쳐 노르웨이 기상청(MET Norway)에서 받아 오며, 이때는 약 5km 단위로 더 줄인 좌표만 전달합니다. 화면에 동네 이름을 보여 주려고 Apple의 주소 찾기 서비스에도 현재 좌표를 보냅니다. 중계 서버에는 좌표별 미세먼지 · 날씨 결과만 최대 3시간 임시 보관하며, 이용자를 알아볼 수 있는 값은 함께 저장하지 않습니다.</td></tr>
+      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지 표시</td><td>한국에서는 개발자의 중계 서버(Cloudflare)를 거쳐 기상청(공공데이터포털)에서 날씨를 받아 오며, 이때는 약 5km 격자 번호만 전달합니다. 그 밖의 곳이거나 기상청에서 받지 못할 때는 소수 둘째 자리로 반올림한 좌표를 Apple WeatherKit에 보내 날씨를 받습니다. 미세먼지는 개발자의 중계 서버(Cloudflare)를 거쳐 OpenWeather에 보내 받아 옵니다. Apple에서 날씨를 받지 못할 때는 같은 중계 서버를 거쳐 노르웨이 기상청(MET Norway)에서 받아 오며, 이때는 약 5km 단위로 더 줄인 좌표만 전달합니다. 화면에 동네 이름을 보여 주려고 Apple의 주소 찾기 서비스에도 현재 좌표를 보냅니다. 중계 서버에는 좌표별 미세먼지 · 날씨 결과만 최대 24시간 임시 보관하며, 이용자를 알아볼 수 있는 값은 함께 저장하지 않습니다.</td></tr>
       <tr><td>캘린더 일정 (허용한 경우)</td><td>펫이 오늘 · 내일 일정을 알려 주기</td><td>기기 안에서만 읽고, 이용자의 애플워치로만 전달됩니다. 외부로 보내지 않습니다.</td></tr>
       <tr><td>펫 설정 · 방 꾸미기 · 펫이 부르는 이름</td><td>앱 기능 제공, 기기 변경 시 복원</td><td>기기와 이용자 본인의 iCloud(키-값 저장소)에 저장됩니다. iCloud 자동 백업에는 기기 변경 후 친구 방을 이어 쓰도록 내 친구 방 코드 · 방문자 가명 값 · 다녀간 친구 방 목록도 함께 저장되며, 본인 계정에서만 읽을 수 있습니다. 파일로 내보내는 백업에는 이 값들을 넣지 않습니다.</td></tr>
       <tr><td>친구 방 공유 정보 (공유를 켠 경우만)</td><td>친구가 내 방에 놀러 오는 기능</td><td>방 그림, 펫 이름 · 모습, 이용자가 정한 이름, 지금 켜 둔 집중 모드 종류(수면 · 업무 등, 켠 시각은 시간대 단위로만)를 Apple CloudKit 공개 데이터베이스에 올립니다. 초대 링크나 방 코드를 아는 사람이 볼 수 있고, 하트 랭킹에 올라가거나 내가 친구 방에 놀러 가면 다른 앱 사용자도 그 목록에서 내 방에 들어올 수 있습니다. 공개 데이터베이스이므로 비밀로 해야 할 내용은 이름에 적지 마세요. [공유 끄기]를 누르면 올린 방이 삭제되고 링크로 더 이상 들어올 수 없습니다.</td></tr>
       <tr><td>친구 방 방문 기록</td><td>방문 횟수 · 하트(♡) 표시</td><td>방문자가 정한 이름, 방문 날짜, 하트 · 쓰다듬기 횟수, 방문자를 구별하는 값(이 앱에서만 쓰는 고정 가명 값. iCloud 계정 정보를 되돌릴 수 없게 변환해 만들며, 실명 · Apple 계정 ID · 이메일은 담지 않습니다. 같은 iCloud 계정을 쓰는 기기는 같은 방문자로 보입니다)이 CloudKit 공개 데이터베이스에 저장되며 방 주인에게 보입니다. 하트를 보낸 방문자의 이름은 그 방에 놀러 온 다른 사람에게도 보입니다. 이 기록은 방문자가 만든 것이라 방 주인이 공유를 꺼도 지워지지 않습니다. 방문자는 앱의 [친구 방에 남긴 내 기록 지우기]로 언제든 별명 · 쓰다듬기 횟수 · 내 방 번호를 지울 수 있습니다. 이때 보낸 하트는 방 주인이 받은 하트 수가 줄지 않도록 이름 없이 남으며, 기록에는 가명 값과 날짜가 들어 있는 관리 번호가 함께 남습니다. 하트까지 완전히 지우고 싶거나 지우지 못한 기록이 있으면 아래 문의처로 요청해 주세요. 삭제해 드립니다.</td></tr>
       <tr><td>하트 랭킹</td><td>이번 달 받은 하트 TOP 10 · 지난달 TOP 3 표시</td><td>방을 공유 중인 방 주인이 앱의 [내 방을 하트 랭킹에 올리기](기본 켜짐)를 끄지 않은 경우, 방 주인이 정한 이름 · 첫 번째 펫 얼굴과 모자 · 받은 하트 수(누적 · 이번 달 · 지난달)가 CloudKit 공개 데이터베이스의 방 정보에 함께 저장되어 앱 사용자 모두에게 보입니다. 스위치를 끄거나 공유를 끄면 더 이상 보이지 않습니다. 랭킹은 매달 1일 0시(한국 시간)에 새로 시작합니다.</td></tr>
       <tr><td>이웃 방 (켠 경우만)</td><td>모르는 이용자끼리 방을 구경하고 하트를 주고받는 기능</td><td>앱의 [내 방도 이웃에게 보여주기](기본 꺼짐)를 직접 켠 경우에만, 위 친구 방 공유 정보(정한 이름 · 방 그림 · 펫 · 집중 모드 종류)가 이웃 방 목록을 통해 다른 앱 사용자 누구에게나 보입니다. 목록에 넣기 위해 방 코드와 마지막으로 앱을 연 시각(12시간에 한 번 이하로 갱신)을 CloudKit 공개 데이터베이스에 저장합니다. 끄거나 공유를 끄면 이 기록을 지우며, 21일 동안 앱을 열지 않아도 목록에 나오지 않습니다. 이웃 방에 놀러 가면 친구 방과 같은 방문 기록이 남습니다. 불쾌한 방은 목록에서 숨기거나 신고할 수 있습니다.</td></tr>
-<<<<<<< HEAD
       <tr><td>익명 사용 통계</td><td>앱 개선</td><td>TelemetryDeck과 개발자의 통계 서버(Cloudflare)로 이름 없이(무작위 기기 값만) 보냅니다. 개발자의 통계 서버는 IP 주소를 저장하지 않으며, 기록을 최대 13개월 보관합니다. 보내는 내용: 기능별 사용 횟수(위젯 · 앱 화면 · 친구 방 · 산책 · 상점 등), 앱에서 산 상품과 그 금액 · 통화, 펫 수와 고른 종류 · 품종 · 무늬 · 성격, 이름 · 말버릇을 바꿨는지 여부(내용은 보내지 않음), 사용 기간 · 받은 하트 · 방문한 방 수의 범위, 방 소품 수, 사용 중인 위젯 크기, 애플워치 앱 · 컴플리케이션 사용 여부, 캘린더 권한 허용 · 집중 모드 연동 여부, 앱 버전 · 언어 · 지역 설정 · 기기 종류. 펫 이름 · 내 이름 · 대사 · 일정 내용 · 위치 좌표는 보내지 않습니다. 설정 › 내 펫들의 [익명 사용 통계 보내기]를 끄면 보내지 않습니다.</td></tr>
-=======
-      <tr><td>익명 사용 통계</td><td>앱 개선</td><td>TelemetryDeck과 개발자의 통계 서버(Cloudflare)로 이름 없이(무작위 기기 값만) 보냅니다. 개발자의 통계 서버는 IP 주소를 저장하지 않으며, 기록을 최대 13개월 보관합니다. 보내는 내용: 기능별 사용 횟수(위젯 · 앱 화면 · 친구 방 · 산책 · 상점 등), 펫 수와 고른 종류 · 품종 · 무늬 · 성격, 이름 · 말버릇을 바꿨는지 여부(내용은 보내지 않음), 사용 기간 · 받은 하트 · 방문한 방 수의 범위, 방 소품 수, 사용 중인 위젯 크기, 애플워치 앱 · 컴플리케이션 사용 여부, 캘린더 권한 허용 · 집중 모드 연동 여부, 앱 버전 · 언어 · 지역 설정 · 기기 종류. 펫 이름 · 내 이름 · 대사 · 일정 내용 · 위치 좌표는 보내지 않습니다. 설정 › 내 펫들의 [익명 사용 통계 보내기]를 끄면 보내지 않습니다.</td></tr>
->>>>>>> b3ae7db7c60ec2b30ed379ca6b4a1f32f8f2f757
       <tr><td>구매 정보</td><td>앱 안 구매</td><td>결제는 Apple이 처리하며, 개발자는 카드 · 결제 정보를 받지 않습니다.</td></tr>
     </table>
 
@@ -60,6 +52,7 @@
     <ul>
       <li>Apple (WeatherKit, CloudKit, iCloud, App Store 결제)</li>
       <li>OpenWeather (미세먼지 정보 — 반올림한 좌표만 전달)</li>
+      <li>기상청 · 공공데이터포털 (한국 날씨 — 약 5km 격자 번호만 전달)</li>
       <li>MET Norway, 노르웨이 기상청 (Apple 날씨를 받지 못할 때의 예비 날씨 — 약 5km 단위 좌표만 전달)</li>
       <li>Cloudflare (미세먼지 요청 · 친구 방 링크 · 안드로이드 친구 방의 중계 서버, 익명 사용 통계 서버)</li>
       <li>TelemetryDeck (익명 사용 통계)</li>
@@ -89,7 +82,7 @@
     <p>안드로이드 앱은 광고가 없고, 로그인이 필요 없습니다. 앱을 더 좋게 만들기 위한 익명 사용 통계만 보내며 끌 수 있습니다.</p>
     <table>
       <tr><th>정보</th><th>목적</th><th>저장 위치 · 보관</th></tr>
-      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지</td><td>소수 둘째 자리로 반올림한 좌표를 개발자의 중계 서버(Cloudflare)에 보냅니다. 날씨는 약 5km 단위로 더 줄여 MET Norway에서, 미세먼지는 OpenWeather에서 받아 옵니다. 동네 이름을 보여 주려고 기기의 주소 찾기 기능(Google)에도 좌표를 보냅니다.</td></tr>
+      <tr><td>대략적인 위치 (허용한 경우)</td><td>창밖 날씨 · 미세먼지</td><td>소수 둘째 자리로 반올림한 좌표를 개발자의 중계 서버(Cloudflare)에 보냅니다. 날씨는 약 5km 단위로 더 줄여 한국은 기상청(공공데이터포털)과 MET Norway에서, 그 밖의 곳은 MET Norway에서, 미세먼지는 OpenWeather에서 받아 옵니다. 동네 이름을 보여 주려고 기기의 주소 찾기 기능(Google)에도 좌표를 보냅니다.</td></tr>
       <tr><td>캘린더 일정 (허용한 경우)</td><td>펫이 일정 알려 주기</td><td>기기 안에서만 읽고 보내지 않습니다.</td></tr>
       <tr><td>펫 설정 · 방 꾸미기 · 이름</td><td>앱 기능</td><td>기기에 저장합니다. 기기의 자동 백업을 켜 두었으면 본인의 Google 계정에 백업되며, 친구 방을 이어 쓰는 데 필요한 값도 함께 들어갑니다.</td></tr>
       <tr><td>친구 방 공유 (켠 경우만)</td><td>친구를 내 방에 초대</td><td>방 그림, 펫 이름 · 모습, 내가 정한 이름 · 방 이름, 지금 상태(잠자기 · 방해 금지 등)를 중계 서버를 거쳐 Apple CloudKit 공개 데이터베이스에 저장합니다. 초대 링크나 방 코드를 아는 사람이 볼 수 있습니다. 공개 데이터베이스이므로 비밀로 해야 할 내용은 적지 마세요. [공유 끄기]를 누르면 올린 방을 지웁니다.</td></tr>
@@ -108,29 +101,21 @@
 
   <section data-lang="en">
     <h1>PetCompanion Privacy Policy</h1>
-<<<<<<< HEAD
     <p class="date">Effective: December 31, 2026</p>
-=======
-    <p class="date">Effective: December 30, 2026</p>
->>>>>>> b3ae7db7c60ec2b30ed379ca6b4a1f32f8f2f757
     <p>PetCompanion ("the app") only handles the information its features need. There are no ads, and we never sell your information or share it for advertising.</p>
     <p>Sections 1–3 describe the iPhone and Apple Watch app. If you use the <strong>Android app</strong>, see <a href="#android-en">7. Android app</a>.</p>
 
     <h2>1. Information the app handles</h2>
     <table>
       <tr><th>Information</th><th>Purpose</th><th>Where it goes</th></tr>
-      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to Apple WeatherKit to fetch weather, and, through our relay server (Cloudflare), to OpenWeather to fetch air quality. If weather cannot be fetched from Apple, it is fetched from the Norwegian Meteorological Institute (MET Norway) through the same relay server, which passes on only coordinates further rounded to about 5 km. To show the name of your neighborhood, your current coordinates are also sent to Apple's geocoding service. The relay server only keeps the air quality and weather results for each rounded coordinate for up to 3 hours, with nothing that identifies you.</td></tr>
+      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>In South Korea, weather is fetched from the Korea Meteorological Administration (data.go.kr) through our relay server (Cloudflare), which passes on only the number of a grid cell of about 5 km. Elsewhere, or if that fails, coordinates rounded to two decimal places are sent to Apple WeatherKit to fetch weather. Air quality is fetched from OpenWeather through the same relay server. If weather cannot be fetched from Apple, it is fetched from the Norwegian Meteorological Institute (MET Norway) through the same relay server, which passes on only coordinates further rounded to about 5 km. To show the name of your neighborhood, your current coordinates are also sent to Apple's geocoding service. The relay server only keeps the air quality and weather results for each rounded coordinate for up to 24 hours, with nothing that identifies you.</td></tr>
       <tr><td>Calendar events (if allowed)</td><td>Your pet mentions today's and tomorrow's plans</td><td>Read on your device and sent only to your own Apple Watch. Never uploaded.</td></tr>
       <tr><td>Pet settings, room decoration, the name your pet calls you</td><td>App features, restoring on a new device</td><td>Stored on your device and in your own iCloud (key-value storage). To keep friend rooms working after changing devices, the automatic iCloud backup also includes your friend-room code, your pseudonymous visitor value and the list of rooms you've visited; only your own account can read it. These are not included in exported backup files.</td></tr>
       <tr><td>Friend room sharing (only if you turn it on)</td><td>Letting friends visit your room</td><td>Your room image, pet names and looks, the name you choose, and which Focus is on (such as Sleep or Work, with the start time only as a broad part of the day) are uploaded to Apple's CloudKit public database. Anyone with your invite link or room code can see them, and other app users can also enter your room from the heart ranking or from the visitor lists of rooms you visit. Because the database is public, please don't put private details in names. Turning sharing off deletes the uploaded room and the link stops working.</td></tr>
       <tr><td>Room visits</td><td>Visit counts and hearts (♡)</td><td>The visitor's chosen name, visit date, heart/pet counts and a visitor ID (a fixed pseudonymous value used only by this app, derived one-way from your iCloud account; it contains no name, Apple Account ID or email, and devices on the same iCloud account appear as the same visitor) are stored in the CloudKit public database and shown to the room owner. The names of visitors who sent a heart are also shown to other people who visit that room. Because visitors create these records, they are not removed when the owner stops sharing. Visitors can erase their name, petting count and room code anytime with "Delete my records in friends' rooms" in the app. Hearts already sent stay without a name so the owner's count does not drop, together with the record's reference number, which contains the pseudonymous value and the date. To have the hearts fully deleted too, or if a record could not be erased, ask us at the contact below and we will delete them.</td></tr>
       <tr><td>Heart ranking</td><td>Showing this month's top 10 and last month's top 3 by hearts received</td><td>Unless the owner of a shared room turns off "Show my room in the heart ranking" (on by default), the name the owner chose, the first pet's face and the number of hearts received (total, this month and last month) are stored with the room in the CloudKit public database and shown to all app users. Turning the switch off, or turning off sharing, removes it. The ranking restarts on the 1st of every month at 00:00 Korea time.</td></tr>
       <tr><td>Neighbors (only if turned on)</td><td>Lets users who do not know each other visit rooms and exchange hearts</td><td>Only if you turn on [Show my room to neighbors] (off by default), the friend room information above (the name you chose, room picture, pets, type of Focus mode) is visible to any app user through the neighbor list. To list your room, we store your room code and the time you last opened the app (updated at most every 12 hours) in the CloudKit public database. Turning this or room sharing off deletes that record, and rooms not opened for 21 days are not listed. Visiting a neighbor leaves the same visit record as visiting a friend. You can hide or report offensive rooms.</td></tr>
-<<<<<<< HEAD
       <tr><td>Anonymous usage statistics</td><td>Improving the app</td><td>Sent to TelemetryDeck and to the developer's own statistics server (Cloudflare) without your name (only a random device value). The developer's server does not store IP addresses and keeps records for up to 13 months. What is sent: how often each feature is used (widgets, app screens, friend rooms, walks, shop), items bought in the app with their price and currency, number of pets and their chosen species, breed, coat and personality, whether names or catchphrases were changed (not the text), ranges for days of use, hearts received and rooms visited, number of room props, widget sizes in use, whether the Apple Watch app or complications are used, whether calendar access is allowed and Focus is linked, and app version, language, region setting and device type. Pet names, your name, dialogue, event details and location coordinates are never sent. Turn off "Send anonymous usage statistics" in My Pets to stop.</td></tr>
-=======
-      <tr><td>Anonymous usage statistics</td><td>Improving the app</td><td>Sent to TelemetryDeck and to the developer's own statistics server (Cloudflare) without your name (only a random device value). The developer's server does not store IP addresses and keeps records for up to 13 months. What is sent: how often each feature is used (widgets, app screens, friend rooms, walks, shop), number of pets and their chosen species, breed, coat and personality, whether names or catchphrases were changed (not the text), ranges for days of use, hearts received and rooms visited, number of room props, widget sizes in use, whether the Apple Watch app or complications are used, whether calendar access is allowed and Focus is linked, and app version, language, region setting and device type. Pet names, your name, dialogue, event details and location coordinates are never sent. Turn off "Send anonymous usage statistics" in My Pets to stop.</td></tr>
->>>>>>> b3ae7db7c60ec2b30ed379ca6b4a1f32f8f2f757
       <tr><td>Purchases</td><td>In-app purchases</td><td>Payments are handled by Apple. We never receive your card or payment details.</td></tr>
     </table>
 
@@ -138,6 +123,7 @@
     <ul>
       <li>Apple (WeatherKit, CloudKit, iCloud, App Store payments)</li>
       <li>OpenWeather (air quality — rounded coordinates only)</li>
+      <li>Korea Meteorological Administration, data.go.kr (weather in South Korea — only the number of a grid cell of about 5 km)</li>
       <li>MET Norway (backup weather when Apple weather is unavailable — coordinates rounded to about 5 km only)</li>
       <li>Cloudflare (relay server for air quality requests, friend room links and Android friend rooms; anonymous usage statistics server)</li>
       <li>TelemetryDeck (anonymous usage statistics)</li>
@@ -167,7 +153,7 @@
     <p>The Android app has no ads and needs no sign-in. It only sends anonymous usage statistics to improve the app, which you can turn off.</p>
     <table>
       <tr><th>Information</th><th>Purpose</th><th>Where it goes</th></tr>
-      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to our relay server (Cloudflare). Weather comes from MET Norway with coordinates further rounded to about 5 km, air quality from OpenWeather. To show the name of your neighborhood, the coordinates are also sent to the device's geocoding service (Google).</td></tr>
+      <tr><td>Approximate location (if allowed)</td><td>Weather and air quality outside the window</td><td>Coordinates rounded to two decimal places are sent to our relay server (Cloudflare). Weather comes from MET Norway and, in South Korea, the Korea Meteorological Administration (data.go.kr), with coordinates further rounded to about 5 km, air quality from OpenWeather. To show the name of your neighborhood, the coordinates are also sent to the device's geocoding service (Google).</td></tr>
       <tr><td>Calendar events (if allowed)</td><td>Your pet mentions your plans</td><td>Read on your device only. Never uploaded.</td></tr>
       <tr><td>Pet settings, room decoration, names</td><td>App features</td><td>Stored on your device. If your device's automatic backup is on, they are backed up to your own Google account, including the values needed to keep your friend room after a restore.</td></tr>
       <tr><td>Friend room sharing (only if you turn it on)</td><td>Inviting friends to your room</td><td>Your room image, pet names and looks, the name and room title you choose, and your current status (such as asleep or Do Not Disturb) are stored, through our relay server, in Apple's CloudKit public database. Anyone with your invite link or room code can see them. Because the database is public, please don't put private details in them. [Stop Sharing] deletes the uploaded room.</td></tr>
